@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aliados - INNOVACAB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="INNOVACAB" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                <li><a href="{{ url_for('designs') }}">Diseños</a></li>
+                <li><a href="{{ url_for('partners') }}">Aliados</a></li>
+                <li><a href="{{ url_for('contact') }}">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px; padding: 2rem;">
+        <section class="partners-section">
+            <h1>Nuestros Aliados</h1>
+            <div class="partners-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div class="partner-card" style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                    <img src="{{ url_for('static', filename='partner1.jpg') }}" alt="Aliado 1" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem;">
+                    <h3>Muebles Modernos S.A.</h3>
+                    <p>Mobiliario contemporáneo de alta calidad</p>
+                </div>
+                <div class="partner-card" style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                    <img src="{{ url_for('static', filename='partner2.jpg') }}" alt="Aliado 2" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem;">
+                    <h3>Iluminación Elite</h3>
+                    <p>Soluciones de iluminación innovadoras</p>
+                </div>
+                <div class="partner-card" style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                    <img src="{{ url_for('static', filename='partner3.jpg') }}" alt="Aliado 3" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem;">
+                    <h3>Materiales Premium</h3>
+                    <p>Los mejores materiales para tu hogar</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>INNOVACAB</h4>
+                <p>Diseño de interiores moderno y funcional</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: info@innovacab.com</p>
+                <p>Tel: (123) 456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="https://www.behance.net/InnovaSAS" target="_blank">Behance</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 INNOVACAB. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVACAB - Diseño de Interiores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="INNOVACAB" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                <li><a href="{{ url_for('designs') }}">Diseños</a></li>
+                <li><a href="{{ url_for('partners') }}">Aliados</a></li>
+                <li><a href="{{ url_for('contact') }}">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>INNOVACAB</h1>
+            <p>Transformando espacios, creando experiencias</p>
+        </section>
+
+        <section class="featured-designs">
+            <h2>Nuestros Diseños Destacados</h2>
+            <div class="design-grid">
+                <div class="design-card">
+                    <img src="{{ url_for('static', filename='placeholder-1.jpg') }}" alt="Diseño 1">
+                    <h3>Espacios Modernos</h3>
+                    <p>Diseños contemporáneos que maximizan la funcionalidad</p>
+                </div>
+                <div class="design-card">
+                    <img src="{{ url_for('static', filename='placeholder-2.jpg') }}" alt="Diseño 2">
+                    <h3>Ambientes Elegantes</h3>
+                    <p>Soluciones sofisticadas para cada espacio</p>
+                </div>
+                <div class="design-card">
+                    <img src="{{ url_for('static', filename='placeholder-3.jpg') }}" alt="Diseño 3">
+                    <h3>Conceptos Únicos</h3>
+                    <p>Diseños personalizados que reflejan tu estilo</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>INNOVACAB</h4>
+                <p>Diseño de interiores moderno y funcional</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: info@innovacab.com</p>
+                <p>Tel: (123) 456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="https://www.behance.net/InnovaSAS" target="_blank">Behance</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 INNOVACAB. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

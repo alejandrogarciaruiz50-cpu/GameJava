@@ -1,0 +1,130 @@
+## Transiciones de Audio por Escena
+
+# Intro → Menu Principal
+intro_to_menu:
+  crossfade_duration: 3000
+  volume_curves:
+    intro_main: cubic_ease_out
+    intro_layers: linear_fade
+    menu_ambient: cubic_ease_in
+  eq_transition:
+    duration: 2000
+    type: smooth_morph
+
+# Menu Principal → Selección de Personaje
+menu_to_character_select:
+  crossfade_duration: 2000
+  volume_curves:
+    menu_theme: quadratic_ease_out
+    character_select_theme: quadratic_ease_in
+  effect_trigger:
+    - name: menu_whoosh
+      timing: start
+    - name: character_appear
+      timing: end
+
+# Selección de Personaje → Batalla
+character_select_to_battle:
+  crossfade_duration: 4000
+  volume_curves:
+    character_theme: exponential_fade_out
+    battle_music: dramatic_rise
+  effect_sequence:
+    - timing: 0
+      effect: battle_start_impact
+    - timing: 500
+      effect: crowd_cheer
+    - timing: 1000
+      effect: battle_music_rise
+
+# Batalla → Victoria
+battle_to_victory:
+  crossfade_duration: 5000
+  volume_curves:
+    battle_music: linear_fade_out
+    victory_fanfare: dramatic_swell
+  effect_sequence:
+    - timing: 0
+      effect: victory_impact
+    - timing: 1000
+      effect: victory_cheer
+    - timing: 2000
+      effect: victory_theme_full
+
+# Batalla → Derrota
+battle_to_defeat:
+  crossfade_duration: 4000
+  volume_curves:
+    battle_music: slow_fade_out
+    defeat_theme: somber_rise
+  effect_sequence:
+    - timing: 0
+      effect: defeat_impact
+    - timing: 1500
+      effect: defeat_ambient
+
+# Pausa durante Batalla
+battle_pause:
+  effect: time_slow_down
+  music_filter:
+    type: low_pass
+    frequency: 800
+    resonance: 2.0
+  resume_effect:
+    name: time_resume
+    filter_transition: 500
+
+# Transición de Nivel
+level_transition:
+  crossfade_duration: 3000
+  volume_curves:
+    current_battle: exponential_fade_out
+    next_battle: exponential_fade_in
+  effect_sequence:
+    - timing: 0
+      effect: level_complete
+    - timing: 1000
+      effect: level_transition
+    - timing: 2500
+      effect: new_level_start
+
+# Efectos de Mezcla Dinámica
+dynamic_mixing:
+  battle_intensity_levels:
+    low:
+      music_volume: 0.7
+      effect_volume: 0.8
+      bass_boost: +2dB
+    medium:
+      music_volume: 0.8
+      effect_volume: 0.9
+      bass_boost: +4dB
+    high:
+      music_volume: 0.9
+      effect_volume: 1.0
+      bass_boost: +6dB
+    max:
+      music_volume: 1.0
+      effect_volume: 1.0
+      bass_boost: +8dB
+      special_effects: enabled
+
+  adaptive_eq:
+    intensity_threshold: 0.7
+    response_time: 100ms
+    frequency_bands:
+      - band: bass
+        range: 20-200Hz
+        boost_range: 0-8dB
+      - band: mid
+        range: 200-2000Hz
+        boost_range: 0-4dB
+      - band: high
+        range: 2000-20000Hz
+        boost_range: 0-6dB
+
+  beat_sync:
+    detection_threshold: -30dB
+    trigger_threshold: 0.8
+    visual_effect_delay: 20ms
+    minimum_interval: 100ms

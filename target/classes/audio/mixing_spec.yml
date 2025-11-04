@@ -1,0 +1,132 @@
+# Ajustes de Mezclado y Producción de Audio
+
+## Archivos de Intro
+epic_intro_main.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -6dB
+  dynamic_range: 18dB
+  eq:
+    low: +6dB @ 60Hz
+    low_mid: +3dB @ 250Hz
+    high_mid: +2dB @ 2.5kHz
+    high: +4dB @ 8kHz
+  compression:
+    threshold: -18dB
+    ratio: 4:1
+    attack: 10ms
+    release: 100ms
+
+epic_intro_layer1.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -8dB
+  dynamic_range: 16dB
+  eq:
+    low: +8dB @ 50Hz
+    low_mid: +4dB @ 200Hz
+    high_mid: +1dB @ 3kHz
+    high: +2dB @ 10kHz
+  compression:
+    threshold: -20dB
+    ratio: 3:1
+    attack: 5ms
+    release: 50ms
+
+epic_intro_layer2.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -10dB
+  dynamic_range: 20dB
+  eq:
+    low: +4dB @ 80Hz
+    low_mid: +2dB @ 300Hz
+    high_mid: +3dB @ 4kHz
+    high: +5dB @ 12kHz
+  compression:
+    threshold: -22dB
+    ratio: 2:1
+    attack: 15ms
+    release: 150ms
+
+## Archivos de Batalla - Rock
+heavy_metal_combat_1.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -4dB
+  dynamic_range: 14dB
+  eq:
+    low: +8dB @ 60Hz
+    low_mid: +4dB @ 200Hz
+    high_mid: +5dB @ 3kHz
+    high: +3dB @ 6kHz
+  compression:
+    threshold: -16dB
+    ratio: 5:1
+    attack: 8ms
+    release: 80ms
+
+## Archivos de Batalla - Electrónica
+dubstep_combat_1.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -3dB
+  dynamic_range: 12dB
+  eq:
+    sub_bass: +10dB @ 40Hz
+    bass: +8dB @ 100Hz
+    mid: +2dB @ 1kHz
+    high: +4dB @ 8kHz
+  compression:
+    threshold: -14dB
+    ratio: 6:1
+    attack: 4ms
+    release: 40ms
+
+## Efectos de Sonido
+energy_blast_stereo.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -2dB
+  dynamic_range: 10dB
+  eq:
+    mid: +6dB @ 2kHz
+    high: +8dB @ 10kHz
+  stereo_width: 150%
+  effects:
+    - type: reverb
+      room_size: large
+      decay: 1.2s
+    - type: delay
+      time: 100ms
+      feedback: 20%
+
+power_up_wide.wav:
+  format: WAV
+  sample_rate: 48000
+  bit_depth: 24
+  channels: stereo
+  peak_level: -3dB
+  dynamic_range: 15dB
+  eq:
+    sweep_start: 100Hz
+    sweep_end: 12kHz
+    resonance: +6dB
+  effects:
+    - type: phaser
+      rate: 2Hz
+      depth: 60%
+    - type: stereo_enhancer
+      width: 140%

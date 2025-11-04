@@ -1,0 +1,124 @@
+# Estados del track y volúmenes por defecto
+intro_main:
+  default_volume: 0.8
+  initial_state: READY
+  fade_in_curve: CUBIC_EASE_IN
+  fade_out_curve: EXPONENTIAL_FADE_OUT
+
+intro_layer1:
+  default_volume: 0.7
+  initial_state: READY
+  fade_in_curve: QUADRATIC_EASE_IN
+  fade_out_curve: LINEAR
+
+intro_layer2:
+  default_volume: 0.6
+  initial_state: READY
+  fade_in_curve: SMOOTH_CROSSFADE
+  fade_out_curve: CUBIC_EASE_OUT
+
+battle_rock_1:
+  default_volume: 0.85
+  initial_state: PREPARED
+  fade_in_curve: DRAMATIC_RISE
+  fade_out_curve: EXPONENTIAL_FADE_OUT
+
+battle_rock_2:
+  default_volume: 0.85
+  initial_state: PREPARED
+  fade_in_curve: DRAMATIC_RISE
+  fade_out_curve: EXPONENTIAL_FADE_OUT
+
+battle_electronic_1:
+  default_volume: 0.85
+  initial_state: PREPARED
+  fade_in_curve: ENERGY_PULSE
+  fade_out_curve: SMOOTH_CROSSFADE
+
+battle_electronic_2:
+  default_volume: 0.85
+  initial_state: PREPARED
+  fade_in_curve: BATTLE_INTENSITY
+  fade_out_curve: EXPONENTIAL_FADE_OUT
+
+# Estados posibles:
+# - UNLOADED: No cargado en memoria
+# - PREPARED: Cargado pero no reproduciendo
+# - PLAYING: Reproduciendo activamente
+# - PAUSED: Pausado temporalmente
+# - STOPPING: En proceso de detenerse
+# - READY: Listo para reproducir
+
+# Configuración de efectos
+effects:
+  energy_blast:
+    default_volume: 0.9
+    priority: HIGH
+    spatial: true
+    
+  power_up:
+    default_volume: 0.85
+    priority: MEDIUM
+    spatial: false
+    
+  impact_heavy:
+    default_volume: 0.95
+    priority: HIGH
+    spatial: true
+    
+  special_attack:
+    default_volume: 1.0
+    priority: HIGHEST
+    spatial: true
+
+# Configuración de mezcla dinámica
+dynamic_mixing:
+  intensity_levels:
+    - threshold: 0.0
+      music_volume: 0.7
+      effects_volume: 0.8
+      
+    - threshold: 0.3
+      music_volume: 0.75
+      effects_volume: 0.85
+      
+    - threshold: 0.6
+      music_volume: 0.8
+      effects_volume: 0.9
+      
+    - threshold: 0.8
+      music_volume: 0.9
+      effects_volume: 0.95
+      
+    - threshold: 1.0
+      music_volume: 1.0
+      effects_volume: 1.0
+
+# Configuración de transiciones
+transitions:
+  crossfade_duration: 2000
+  default_curve: SMOOTH_CROSSFADE
+  layer_offset: 200
+  effect_delay: 100
+
+# Configuración de efectos de audio
+audio_effects:
+  reverb:
+    room_size: 0.8
+    damping: 0.5
+    wet_level: 0.3
+    dry_level: 0.7
+    
+  stereo_enhancer:
+    width: 150
+    depth: 0.4
+    
+  compressor:
+    threshold: -18
+    ratio: 4
+    attack: 5
+    release: 50
+    
+  limiter:
+    threshold: -0.5
+    release: 50

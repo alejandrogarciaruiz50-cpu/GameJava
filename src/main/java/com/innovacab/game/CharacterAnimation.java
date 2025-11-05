@@ -2,6 +2,7 @@ package com.innovacab.game;
 
 import javafx.scene.image.Image;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.canvas.GraphicsContext;
 
 /**
  * Maneja las animaciones de los personajes en la pantalla de selección
@@ -13,6 +14,10 @@ public class CharacterAnimation {
     private final int frameHeight;
     private final int framesPerRow;
     private final int totalFrames;
+    
+    private double x;
+    private double y;
+    private double scale = 1.0;
     
     // Mapeo de animaciones a filas en el spritesheet
     private static final int IDLE_ROW = 0;
@@ -90,5 +95,42 @@ public class CharacterAnimation {
     
     public String getCharacterName() {
         return characterName;
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+
+    public double getScale() {
+        return scale;
+    }
+
+    public void setScale(double scale) {
+        this.scale = scale;
+    }
+
+    public void render(GraphicsContext gc) {
+        gc.save();
+        gc.translate(x, y);
+        gc.scale(scale, scale);
+        gc.drawImage(
+            spriteSheet,
+            0, 0, frameWidth, frameHeight,  // source rectangle
+            -frameWidth/2, -frameHeight/2,   // destination position (centered)
+            frameWidth, frameHeight          // destination dimensions
+        );
+        gc.restore();
     }
 }

@@ -301,4 +301,11 @@ public class ParticleSystem {
     public int getParticleCount() {
         return particles.size();
     }
+
+    public void createEffect(String effectType, float intensity) {
+        ParticleEmitter emitter = createElementalEmitter(effectType);
+        double centerX = 400; // Centro de la pantalla
+        double centerY = 300;
+        emitter.emit(this, centerX, centerY, time);
+    }
 }

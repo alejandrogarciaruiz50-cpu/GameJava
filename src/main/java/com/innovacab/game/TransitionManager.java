@@ -37,10 +37,8 @@ public class TransitionManager {
         this.transitionProgress = 0;
         
         currentTransition = new Timeline(
-            new KeyFrame(Duration.ZERO, 
-                new KeyValue(this::setProgress, 0, Interpolator.EASE_BOTH)),
-            new KeyFrame(Duration.seconds(duration), 
-                new KeyValue(this::setProgress, 1, Interpolator.EASE_BOTH))
+            new KeyFrame(Duration.ZERO, event -> setProgress(0)),
+            new KeyFrame(Duration.seconds(duration), event -> setProgress(1))
         );
         
         currentTransition.setOnFinished(event -> {

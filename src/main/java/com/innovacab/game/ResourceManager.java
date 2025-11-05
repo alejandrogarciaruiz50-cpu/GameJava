@@ -1,6 +1,8 @@
 package com.innovacab.game;
 
 import javafx.scene.image.Image;
+import javafx.scene.image.WritableImage;
+import javafx.scene.image.PixelReader;
 import javafx.geometry.Rectangle2D;
 import java.io.InputStream;
 import java.util.Properties;
@@ -42,10 +44,15 @@ public class ResourceManager {
             Image spritesheet = characterAnim.getSpriteSheet();
             
             // Retorna el frame específico del spritesheet
-            return new Image(spritesheet.getUrl(), 
-                frameRect.getMinX(), frameRect.getMinY(),
-                frameRect.getWidth(), frameRect.getHeight(),
-                false, false);
+            // Crear una nueva imagen con el frame recortado
+            Image frameImage = new WritableImage(
+                spritesheet.getPixelReader(),
+                (int)frameRect.getMinX(),
+                (int)frameRect.getMinY(),
+                (int)frameRect.getWidth(),
+                (int)frameRect.getHeight()
+            );
+            return frameImage;
         }
         return null;
     }

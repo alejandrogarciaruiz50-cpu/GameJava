@@ -74,4 +74,15 @@ public class DialogueLoader {
     public String getDefeatDialogue(String characterId) {
         return dialogues.getProperty(characterId + ".defeat", "...");
     }
+
+    /**
+     * Obtiene un diálogo aleatorio para un personaje
+     * @param characterId ID del personaje
+     * @return Un diálogo aleatorio del personaje
+     */
+    public String getRandomDialogue(String characterId) {
+        int dialogueCount = 5; // Asumimos que hay 5 diálogos por personaje
+        int randomNumber = (int) (Math.random() * dialogueCount) + 1;
+        return getDialogue(characterId, randomNumber);
+    }
 }

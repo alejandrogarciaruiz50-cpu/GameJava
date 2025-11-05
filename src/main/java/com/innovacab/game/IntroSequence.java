@@ -70,7 +70,11 @@ public class IntroSequence {
             double x = centerX + Math.cos(angle) * radius;
             double y = centerY + Math.sin(angle) * radius;
             
-            characters[i] = new CharacterAnimation(CHARACTER_ORDER[i], x, y);
+            // Cargar imagen del personaje
+            var spriteSheet = resourceManager.loadSprite(CHARACTER_ORDER[i], "idle", 0);
+            characters[i] = new CharacterAnimation(CHARACTER_ORDER[i], spriteSheet, 64, 64, 4, 16);
+            characters[i].setX(x);
+            characters[i].setY(y);
             characters[i].setScale(0.8);
         }
     }

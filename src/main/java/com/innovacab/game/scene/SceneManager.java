@@ -72,9 +72,15 @@ public class SceneManager {
 
     public void transitionToScene(BattleScene newScene) {
         if (currentScene != null) {
-            transitionManager.startTransition(currentScene.getSceneId(), newScene.getSceneId());
+            transitionManager.startTransition(
+                currentScene.getSceneId(),
+                newScene.getSceneId(),
+                1.0, // duración de 1 segundo
+                () -> currentScene = newScene // callback cuando termine la transición
+            );
+        } else {
+            currentScene = newScene;
         }
-        currentScene = newScene;
     }
 
     public Map<String, Integer> getSceneStatistics() {
